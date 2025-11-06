@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drawing App</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f8f9fa; }
+    #toolbar {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    #canvas {
+      display: block;
+      width: 100vw;
+      height: 80vh;
+      border: 2px solid #ccc;
+      background: #fff;
+      cursor: crosshair;
+    }
+    /* button { padding: 5px 10px; cursor: pointer; } */
+  </style>
+</head>
+<body>
+    <body>
+  <header id="app-header">
+    <h1>🎨 Real-Time Collaborative Drawing Canvas</h1>
+    <p class="subtitle">Draw together with live synchronization and teamwork!</p>
+  </header>
+  <div class="canvas-container">
+ <div class="toolbar" id="toolbar">
+  <button id="brush">Brush</button>
+  <button id="eraser">Eraser</button>
+  <input type="color" id="color" value="#000000">
+  <input type="range" id="width" min="1" max="20" value="5">
+  <button id="undo">Undo</button>
+  <button id="redo">Redo</button>
+  <button id="clear">Clear</button>
+</div>
+  <canvas id="canvas"></canvas>
+  </div>
+   <div id="cursors"></div>
+<div class="user-panel">
+  <h3>Active Users</h3>
+  <ul>
+    <li>Riya</li>
+    <li>Aman</li>
+    <li>Guest</li>
+  </ul>
+</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

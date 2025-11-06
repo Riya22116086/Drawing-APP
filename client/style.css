@@ -1,0 +1,197 @@
+:root {
+  --bg: #f7f8fa;
+  --accent: #007bff;
+  --text: #222;
+  --panel-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --radius: 10px;
+  --transition: 0.2s ease-in-out;
+}
+
+/* ===== Body ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* ===== Header ===== */
+#app-header {
+  text-align: center;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  color: white;
+  padding: 25px 10px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#app-header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+#app-header .subtitle {
+  margin-top: 8px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* ===== Canvas Container ===== */
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  gap: 1.5rem;
+}
+
+/* ===== Toolbar ===== */
+/* ===== Toolbar ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  border-radius: 15px;
+  width: fit-content;
+  margin: 20px auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+}
+
+.toolbar button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.4);
+}
+
+.toolbar button:hover {
+  transform: translateY(-3px) scale(1.05);
+  background: linear-gradient(135deg, #764ba2, #667eea);
+  box-shadow: 0 6px 15px rgba(102, 126, 234, 0.6);
+}
+
+.toolbar button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ===== Inputs ===== */
+.toolbar input[type="color"] {
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  /* //transition: transform 0.2s ease; */
+}
+
+.toolbar input[type="color"]:hover {
+  transform: scale(1.1);
+}
+
+.toolbar input[type="range"] {
+  width: 130px;
+  cursor: pointer;
+  accent-color: #667eea;
+  background: transparent;
+}
+
+/* ===== Canvas ===== */
+#canvas {
+  border: 2px solid #ddd;
+  background: #fff;
+  width: 80%;
+  max-width: 950px;
+  height: 500px;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 12px var(--shadow);
+  cursor: crosshair;
+}
+
+/* ===== User Panel ===== */
+/* ✅ Force user panel to stay centered */
+.user-panel {
+  background: #ffffff;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 80%;
+  max-width: 900px;
+  margin: 30px auto 0 auto; /* <— This line centers it horizontally */
+  text-align: center;
+  transition: all 0.3s ease;
+  display: block; /* make sure it takes full width for centering */
+}
+
+.user-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.user-panel h3 {
+  color: #667eea;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.user-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* <— This centers user list items */
+  gap: 10px;
+}
+
+.user-panel li {
+  background: #f1f3f5;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #333;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  /* ===== Center Canvas ===== */
+
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* Centers both toolbar and canvas */
+  justify-content: center;
+  margin-top: 20px;
+}
+
+  .toolbar {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .user-panel {
+    width: 90%;
+  }
+}
